@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Helper</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="brand">
+      <img src="./logo.png" alt="AI Resume Helper Logo" />
+      <div class="brand-title">AI Resume Helper</div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#builder">Resume Builder</a>
+      <a href="#checker">Resume Checker</a>
+      <a href="#bullet-helper">Bullet Helper</a>
+      <a href="#ats-match">ATS Match</a>
+      <a href="#tips">Resume Tips</a>
+      <a href="#ai-hiring">AI in Hiring</a>
+      <a href="#samples">Sample Resumes</a>
+      <a href="#ethics">Ethics</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="home">
+  <h1>Build a Stronger Resume with AI</h1>
+  <p>
+    This website helps users create resume content, improve bullet points, check for common issues,
+    and understand how artificial intelligence is changing the hiring process.
+  </p>
+</div>
+
+<main>
+
+  <section id="builder">
+    <h2>Resume Builder Tool</h2>
+    <p>
+      Enter your skills, experience, and activities. The tool will create sample resume content that can be edited and personalized.
+    </p>
+
+    <textarea id="skills" rows="3" placeholder="Enter your skills..."></textarea>
+    <textarea id="experience" rows="3" placeholder="Enter your work, volunteer, or school experience..."></textarea>
+    <textarea id="activities" rows="3" placeholder="Enter clubs, activities, awards, or leadership roles..."></textarea>
+
+    <button onclick="generateResume()">Generate Resume Content</button>
+
+    <div id="resumeOutput" class="output" style="display:none;"></div>
+  </section>
+
+  <section id="checker">
+    <h2>AI Resume Checker</h2>
+    <p class="section-lead">
+      Paste your current resume text to get quick feedback on strength, gaps, and language quality. The checker is designed to give practical revision points you can apply immediately.
+    </p>
+
+    <textarea id="resumeText" rows="9" placeholder="Paste your resume text here..."></textarea>
+
+    <button onclick="analyzeResume()">Analyze Resume</button>
+    <button onclick="downloadFeedback()">Download Feedback Report</button>
+
+    <div id="resultsSection" class="results-panel" style="display:none;">
+      <h3 class="results-title">Resume Review Summary</h3>
+      <div class="grid results-grid">
+        <div class="card success result-card">
+          <h3>What Looks Strong</h3>
+          <div id="strengths"></div>
+        </div>
+
+        <div class="card warning result-card">
+          <h3>What Needs to Be Fixed</h3>
+          <div id="fixes"></div>
+        </div>
+
+        <div class="card tip result-card">
+          <h3>Tips to Improve</h3>
+          <div id="tipsOutput"></div>
+        </div>
+      </div>
+
+      <h3 class="results-title">Highlighted Resume Review</h3>
+      <div id="highlightedResume" class="output"></div>
+    </div>
+  </section>
+
+  <section id="bullet-helper">
+    <h2>Improve Resume Bullet Points</h2>
+    <p>
+      Paste one resume bullet and get a stronger version with action verbs, clearer impact, and professional wording.
+    </p>
+    <textarea id="bulletInput" rows="4" placeholder="Example: Helped customers and worked at the front desk."></textarea>
+    <button onclick="improveBulletPoint()">Improve Bullet Point</button>
+    <div id="bulletOutput" class="output" style="display:none;"></div>
+  </section>
+
+  <section id="ats-match">
+    <h2>Resume vs Job Description Match (ATS Flag Points)</h2>
+    <p>
+      Paste your resume and a target job description. This tool suggests high-value points and keywords that can help your resume get flagged for recruiter review.
+    </p>
+
+    <textarea id="atsResumeText" rows="7" placeholder="Paste your resume text..."></textarea>
+    <textarea id="jobDescriptionText" rows="7" placeholder="Paste the job description..."></textarea>
+
+    <button onclick="analyzeAtsMatch()">Generate ATS Flag Points</button>
+
+    <div id="atsResults" style="display:none;">
+      <div class="grid">
+        <div class="card success">
+          <h3>Already Matching Keywords</h3>
+          <div id="atsMatched"></div>
+        </div>
+        <div class="card warning">
+          <h3>Missing High-Value Keywords</h3>
+          <div id="atsMissing"></div>
+        </div>
+        <div class="card tip">
+          <h3>Suggested Points to Add</h3>
+          <div id="atsPoints"></div>
+        </div>
+      </div>
+      <div id="atsScoreOutput" class="output"></div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <h2>In-Depth Resume Formatting and Writing Guidance</h2>
+    <p class="section-lead">
+      Strong resumes are not just about listing experiences; they are about presenting those experiences clearly and in a way that is easy for both people and systems to understand.
+    </p>
+    <div class="prose-flow">
+      <h3>Readability Comes First</h3>
+      <p>
+        Start with a layout that is clean and predictable. Use consistent spacing, clear section headings, and readable fonts so a recruiter can scan the page in seconds. A resume should feel organized at a glance, with your most relevant qualifications appearing early. When formatting is inconsistent, even strong experience can look less polished than it really is.
+      </p>
+      <p>
+        Keep visual clutter low by avoiding too many text styles, decorative icons, or dense blocks of content. If your resume looks crowded, separate ideas with whitespace and shorten long bullet points. A balanced layout improves readability and helps your key accomplishments stand out.
+      </p>
+      <h3>Write Bullet Points with Purpose</h3>
+      <p>
+        Every bullet point should communicate action and impact. Instead of describing duties only, show what you contributed and what improved because of your work. Good bullets often follow a simple pattern: action verb, task, and result. This approach helps your experience sound confident and specific rather than generic.
+      </p>
+      <p>
+        Measurable detail is especially important. Numbers such as customer volume, time saved, sales growth, project size, or completion speed give context to your work. Even when exact metrics are not available, adding scale and scope makes your experience more believable and easier to evaluate.
+      </p>
+      <h3>Match the Role Without Losing Your Voice</h3>
+      <p>
+        Tailoring your resume means aligning wording with the job description while staying honest about your background. If a posting emphasizes collaboration, data entry, scheduling, or customer support, those terms should appear naturally in your resume when they truly reflect your experience. This helps with ATS visibility and makes your resume feel relevant to the role.
+      </p>
+      <p>
+        Finally, proofread with intention. Review for grammar, tense consistency, and repeated phrases. AI tools can help identify rough spots, but your final pass matters most because it ensures the resume still sounds like you and accurately represents your work.
+      </p>
+    </div>
+  </section>
+
+  <section id="ai-hiring">
+    <h2>AI in Resume Screening and Hiring</h2>
+    <p class="section-lead">
+      Once your resume is submitted, it is often reviewed by both software and people. Understanding how AI fits into that process helps you write more strategically.
+    </p>
+    <div class="prose-flow">
+      <h3>How AI Helps Applicants and Recruiters</h3>
+      <p>
+        AI can support resume structure, wording, and clarity by identifying weak phrasing, repeated language, and missing keywords connected to a target role. For applicants, this can save time and reduce guesswork. Instead of editing from scratch every time, you can use AI feedback to quickly tighten bullet points and align your resume with specific responsibilities in a posting.
+      </p>
+      <p>
+        On the hiring side, ATS and AI-assisted tools help teams organize large applicant pools, sort by qualifications, and create faster shortlists. This can improve consistency and reduce delays, especially when companies receive hundreds of applications. Used well, these systems make early-stage review more manageable and allow recruiters to focus their attention where it matters most.
+      </p>
+      <h3>Benefits of AI Support</h3>
+      <p>
+        One of the biggest advantages is efficiency. AI tools can generate revision ideas quickly, highlight gaps, and suggest phrasing that better matches role expectations. They can also help users tailor multiple versions of a resume for different industries by adjusting keywords and emphasis without rewriting every section from the beginning.
+      </p>
+      <p>
+        AI can also improve organization by turning scattered notes into structured content. For students and early-career applicants, this is especially useful when translating class projects, part-time work, and volunteer roles into stronger professional statements.
+      </p>
+      <h3>Downsides and Risks to Watch</h3>
+      <p>
+        AI is not neutral by default. If hiring systems are trained on biased historical patterns, they may unintentionally reinforce unfair outcomes. Overreliance on keyword matching can also miss capable candidates whose resumes use different wording but show equivalent skills.
+      </p>
+      <p>
+        Privacy is another concern. Resumes contain personal information, so users should be selective about where they upload documents and avoid sharing unnecessary details. There is also the risk of generic writing: when AI suggestions are copied without editing, resumes can sound repetitive and less authentic. Human review remains essential to ensure your resume is accurate, specific, and true to your real experience.
+      </p>
+    </div>
+  </section>
+
+  <section id="samples">
+    <h2>Sample Resume Improvements</h2>
+
+    <div class="grid">
+      <div class="before">
+        <h3>Before</h3>
+        <p>Worked at front desk and helped customers.</p>
+      </div>
+
+      <div class="after">
+        <h3>Improved</h3>
+        <p>
+          Provided front-desk support by assisting customers, answering questions, organizing records,
+          and maintaining a professional service environment.
+        </p>
+      </div>
+
+      <div class="before">
+        <h3>Before</h3>
+        <p>Was responsible for social media posts.</p>
+      </div>
+
+      <div class="after">
+        <h3>Improved</h3>
+        <p>
+          Created and scheduled social media content to support brand awareness, audience engagement,
+          and consistent online communication.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ethics">
+    <h2>Ethical Use of AI for Resumes</h2>
+    <p class="section-lead">
+      The strongest way to use AI is as a coaching tool, not a replacement for your judgment.
+    </p>
+    <div class="prose-flow">
+      <p>
+        Ethical resume writing means your final document should still reflect your real abilities, accomplishments, and growth. AI can help rephrase content, improve tone, and surface missing details, but it should not invent experience or inflate your qualifications. Recruiters are not only looking for polished wording; they are looking for trust and credibility.
+      </p>
+      <p>
+        A good rule is simple: if you cannot explain or defend a statement in an interview, it should not be on your resume. Use AI to improve clarity and structure, then review every line to make sure it sounds natural and truthful. That balance gives you the benefits of technology while protecting your integrity as an applicant.
+      </p>
+      <p>
+        Responsible AI use also includes protecting your data and being thoughtful about automation. Before sharing resume content with any tool, check where your information goes and whether it is stored. The goal is to use AI intentionally: draft faster, edit smarter, and still keep the final decisions human.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <img src="./logo.png" alt="AI Resume Helper Logo" class="footer-logo" />
+  <p>AI Resume Helper | Educational Website Project</p>
+</footer>
+
+<script src="./script.js"></script>
+
+</body>
+</html>
